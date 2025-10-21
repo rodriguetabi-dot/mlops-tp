@@ -1,0 +1,54 @@
+# ============================
+# ENVIRONNEMENT PYTHON
+# ============================
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ============================
+# DONNÉES
+# ============================
+# On ne versionne jamais les données brutes ou générées
+data/*.csv
+data/*.zip
+data/*.json
+data/*.txt
+data/*.parquet
+
+# ============================
+# MLflow & Logs
+# ============================
+mlruns/
+logs/
+*.log
+
+# ============================
+# MODELES ET ARTEFACTS
+# ============================
+models/*.joblib
+models/*.pkl
+models/*.h5
+models/*.pt
+
+# ============================
+# FICHIERS SYSTEME ET IDE
+# ============================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ============================
+# TESTS ET TEMPORAIRES
+# ============================
+*.tmp
+*.bak
+*.swp
+
+# ============================
+# NOTEBOOKS ET EXPORTS
+# ============================
+*.ipynb_checkpoints/
+*.html
