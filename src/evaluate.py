@@ -1,0 +1,37 @@
+# src/evaluate.py
+import pandas as pd
+import joblib
+from sklearn.metrics import classification_report
+import os
+
+if __name__ == "__main__":
+    # Charger les données de test
+    test_df = pd.read_csv(os.path.join('data', 'test.csv'))
+    X_test = test_df['text'].astype(str)
+    y_test = test_df['sentiment']
+
+    # Évaluer le modèle de Régression Logistique
+    print("🔹 Évaluation du modèle de Régression Logistique...")
+    lr_pipeline = joblib.load(os.path.join('models', 'logistic_regression_pipeline.joblib'))
+    lr_pred = lr_pipeline.predict(X_test)
+    lr_report = classification_report(y_test, lr_pred, target_names=['Négatif', 'Positif'], output_dict=True)
+    print(classification_report(y_test, lr_pred, target_names=['Négatif', 'Positif']))
+
+    # Évaluer le modèle Naive Bayes
+    print("\n🔹 Évaluation du modèle Naive Bayes...")
+    nb_pipeline = joblib.load(os.path.join('models', 'naive_bayes_pipeline.joblib'))
+    nb_pred = nb_pipeline.predict(X_test)
+    nb_report = classification_report(y_test, nb_pred, target_names=['Négatif', 'Positif'], output_dict=True)
+    print(classification_report(y_test, nb_pred, target_names=['Négatif', 'Positif']))
+
+    # Comparaison synthétique
+    print("\n📊 --- Tableau Comparatif des Performances ---")
+    results = pd.DataFrame({
+        "Modèle": ["Régression Logistique", "Naive Bayes"],
+        "Accuracy": [lr_report['accuracy'], nb_report['accuracy']],
+        "F1-Score pondéré": [
+            lr_report['weighted avg']['f1-score'],
+            nb_report['weighted avg']['f1-score']
+        ]
+    })
+    print(results.to_string(index=False))

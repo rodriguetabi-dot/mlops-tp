@@ -1,0 +1,45 @@
+# .github/workflows/main.yml
+name: CI-ML-Pipeline
+
+# 🔁 Déclencheurs : à chaque push sur main ou lancement manuel
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Étape 1️⃣ : Récupération du code du dépôt
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Étape 2️⃣ : Configuration de Python
+      - name: Set up Python 3.9
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+
+      # Étape 3️⃣ : Installation des dépendances
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m nltk.downloader stopwords punkt wordnet
+
+      # Étape 4️⃣ : Exécution complète du pipeline MLOps
+      - name: Run Data and ML Pipeline
+        run: |
+          python src/load_data.py
+          python src/preprocess.py
+          python src/train.py
+          python src/evaluate.py
+
+      # Étape 5️⃣ : Sauvegarde des résultats MLflow comme artefacts
+      - name: Upload MLflow results
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlflow-results
+          path: mlruns/
